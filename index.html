@@ -255,14 +255,14 @@
 <header>
   <p class="eyebrow">Mühür</p>
   <h1>Gizlilik Politikası</h1>
-  <p class="updated">Son güncelleme: 6 Kasım 2026</p>
+  <p class="updated">Son güncelleme: 8 Aralık 2026</p>
 </header>
 
 <div class="card card--summary">
   <ul>
     <li><strong>İlk analiziniz hesapsız.</strong> Devam etmek için Google ile giriş yaparsınız; girişte e-posta adresiniz, adınız ve Google kullanıcı kimliğiniz hesabınız için saklanır.</li>
-    <li><strong>Tarifleriniz telefonunuzda kalır.</strong> Sunucumuzda tarif veritabanı yok.</li>
-    <li><strong>Yüklediğiniz fotoğraf ve metin, çözümlenmek üzere Google’a (Gemini API) aktarılır.</strong> Google bunu hizmet sağlayıcımız olarak, bizim adımıza işler; içerik Google ürünlerinin geliştirilmesinde (model eğitiminde) kullanılmaz ve bizim tarafımızda saklanmaz.</li>
+    <li><strong>Tarifleriniz telefonunuzda kalır.</strong> Sunucumuzda tarif veritabanı yok. Tarif kapağı olarak kullanılan fotoğraflar da (kendi yemek fotoğrafınız, paylaştığınız gönderinin görseli) yalnızca telefonunuzda tutulur.</li>
+    <li><strong>Yüklediğiniz fotoğraf, metin ya da paylaştığınız bağlantının içeriği (YouTube’da videonun adresi), çözümlenmek üzere Google’a (Gemini API) aktarılır.</strong> Google bunu hizmet sağlayıcımız olarak, bizim adımıza işler; içerik Google ürünlerinin geliştirilmesinde (model eğitiminde) kullanılmaz ve bizim tarafımızda saklanmaz.</li>
     <li><strong>Analitik ve çökme takibi yok.</strong> Uygulamada hiçbir izleme veya reklam aracı bulunmuyor.</li>
   </ul>
 </div>
@@ -289,7 +289,7 @@
 <ul>
   <li><strong>Ücretsiz kullanım:</strong> toplam 5 tarif analizi. Bu haklar <strong>yenilenmez</strong>; hesapsız yapılan ilk analiz de bu 5’e dahildir.</li>
   <li>Aynı telefonda, hangi hesapla yapıldığından bağımsız olarak toplam en fazla <strong>10 ücretsiz analiz</strong> yapılabilir.</li>
-  <li><strong>Mühür Pro:</strong> ayda 300 tarif analizi, günde en fazla 30. Pro’yken yapılan analizler ücretsiz haklarınızdan düşülmez.</li>
+  <li><strong>Mühür Pro:</strong> ayda 300 tarif analizi, günde en fazla 30. YouTube videosundan tarif çıkarma ayda en fazla 30 video. Pro’yken yapılan analizler ücretsiz haklarınızdan düşülmez.</li>
   <li>Pro için ay ve gün Türkiye saatine göre hesaplanır.</li>
 </ul>
 <p>Bu sayaçlar <strong>sunucumuzda, hesabınıza bağlı olarak</strong> tutulur; uygulamayı yeniden yüklemek, verilerini temizlemek ya da başka bir telefona kurmak haklarınızı değiştirmez. Hesabınız açık olduğu sürece ücretsiz kullanım sayacınız silinmez ve sıfırlanmaz. Sayaç yalnızca analiz sayısını içerir; analiz edilen içeriği içermez.</p>
@@ -301,6 +301,17 @@
 <h3>Ücretsiz kullanımın maliyet sınırı</h3>
 <p>Her analiz bize bir maliyet doğurur. Bu yüzden ücretsiz analizlere kişi başı ve genel günlük sınırlar ile bir harcama sınırı uygulanır; bu sınırlara ulaşıldığında ücretsiz analiz geçici olarak yapılamayabilir ve hakkınızdan düşülmez. Harcamayı izlemek için sunucumuz her gün için ücretsiz ve Pro analizlerinin toplam sayısını ve işlem birimi (token) sayılarını tutar; bu kayıtlar kimlik içermez.</p>
 
+<h3>YouTube videosundan tarif</h3>
+<ul>
+  <li>Video analizi yalnızca Google ile giriş yaptıktan sonra yapılır.</li>
+  <li>Önce videonun süresine bakılır ve kaç hak kullanılacağı gösterilir: 3 dakikaya kadar 1 hak, 3 ile 15 dakika arası 3 hak. 15 dakikadan uzun video işlenmez.</li>
+  <li>Süreye bakmak hak düşürmez, ancak hesap başına günde en fazla 30 kez yapılabilir.</li>
+  <li>Başarısız video denemesi günde 3, ayda 10 ile sınırlıdır. Başarısız analizde düşen hak geri verilir.</li>
+  <li>Başarılı bir video analizini tekrarlamak yeniden hak kullanır; aşağıda anlatılan 10 dakikalık ücretsiz yeniden analiz videolarda yoktur.</li>
+  <li>Ücretsiz kullanımda video analizleri, günlük ücretsiz harcama sınırının en fazla dörtte birini kullanabilir. Bu pay dolunca o gün ücretsiz video analizi yapılamaz ve hakkınızdan düşülmez.</li>
+</ul>
+<p>Bu sınırlar için sunucumuz şu sayaçları tutar: hesabınızın günlük video sayaçlarını (başarısız deneme ve süre sorgusu sayısı), hesap kimliğinizin gizli bir değerle tuzlanmış SHA-256 özetiyle ve günün tarihiyle birlikte; aylık video sayaçlarını (Pro’da video analizi sayısı, başarısız deneme sayısı ve başarısız denemelerin maliyeti), Google kullanıcı kimliğinizin gizli bir anahtarla hesaplanmış geri döndürülemez özetiyle (HMAC-SHA256). Günlük sayacın özeti günden güne değişmez. Günlük sayaçlarda bugünün ve dünün, aylık sayaçlarda içinde bulunulan ve bir önceki ayın satırları tutulur; daha eski satırlar her gün gece yarısından sonra (İstanbul saatiyle) zamanlanmış bir görevle kendiliğinden silinir; bunun için yeni bir video isteği gelmesi gerekmez. Aylık sayaç, hesap silinip aynı Google hesabıyla yeniden açılınca sıfırlanmaz (bkz. <a href="#silme">8. bölüm</a>). Sayaçlar içerik ya da video adresi içermez.</p>
+
 <h3>Hesapsız ilk analiz</h3>
 <p>Hesapsız ilk analiz <strong>telefon başına bir kezdir</strong> ve cihaz kimliğinin özetiyle sayılır; bu telefonda daha önce ücretsiz analiz yapıldıysa hesapsız analiz yapılamaz, giriş istenir. Giriş yaptığınızda bu analiz, ne zaman yapıldığına bakılmaksızın ücretsiz haklarınızdan sayılır ve yalnızca bir hesaba eklenir. Uygulamanın eski sürümleri cihaz kimliği yerine, uygulamanın rastgele ürettiği <strong>kurulum kimliğinin özetini</strong> kullanır; eski sürümlerin telefonda tuttuğu analiz sayacı da ilk girişte bir kez sunucuya iletilebilir. Özetler gizli bir anahtarla geri döndürülemez biçimde hesaplanır (HMAC-SHA256); ham değerler sunucuda saklanmaz.</p>
 
@@ -308,15 +319,15 @@
 <p>Hizmetin kötüye kullanılmasını ve aşırı yüklenmesini önlemek için sunucumuz, gelen çözümleme isteklerinin günlük sayısını da tutar. Bunun için kurulum kimliği, giriş yaptıysanız hesap kimliğiniz ve isteğin geldiği <strong>IP adresi</strong>, gizli bir değerle tuzlanmış SHA-256 özetine dönüştürülerek yalnızca o günün sayacında anahtar olarak kullanılır. Ham hâlleri sayaç tablolarımıza ve kendi yazdığımız günlüklere yazılmaz (altyapı sağlayıcısının otomatik erişim kaydı bunun dışındadır; bkz. 4. bölüm); özet her gün değiştiği için kayıtlar günler arasında ilişkilendirilemez. Bu sayaç kayıtları <strong>en geç 2 gün içinde otomatik olarak silinir.</strong></p>
 
 <h3>Aynı içeriğin kısa süre içinde yeniden analizi</h3>
-<p>Bir analiz başarıyla tamamlandığında, aynı fotoğrafı veya metni <strong>10 dakika içinde bir kez</strong> analiz hakkınızdan düşmeden yeniden analiz edebilmeniz için sunucumuz kısa ömürlü bir kayıt tutar. Bu kayıt <strong>takma adlı kişisel veridir</strong>. Kayıt üç şeyden oluşur: hesabınızın (hesapsız kullanımda telefonunuzun) kimliği ile gönderdiğiniz içeriğin özetinden hesaplanan, içeriğinizden ve kimliğinizden geri elde edilemeyen, yalnızca bizim gizli anahtarımızla eşleştirilebilen tek yönlü bir özet (HMAC-SHA256); kaydın durumu; zamanları. Fotoğrafınız, metniniz, tarifiniz ve kimliğinizin kendisi bu kayda yazılmaz. Kayıt her analiz başlarken geçici olarak oluşur; analiz başarısız olursa silinir, başarılı olursa aşağıdaki süreyle tutulur. Kayıt, 10 dakikalık süre dolduktan 1 saat sonra, yani analizden <strong>yaklaşık 1 saat 10 dakika sonra</strong>, sunucuya gelen ilk analiz isteğinde kendiliğinden silinir. Bu özellik geçici olarak kapatılırsa kendiliğinden silme de durur; özellik 1 saatten uzun kapalı kalacaksa kayıtları elle sileriz. Yeniden analizde içerik, ilk analizdeki gibi yeniden Google’a (Gemini API) gönderilir.</p>
+<p>Bir analiz başarıyla tamamlandığında, aynı fotoğrafı veya metni <strong>10 dakika içinde bir kez</strong> analiz hakkınızdan düşmeden yeniden analiz edebilmeniz için sunucumuz kısa ömürlü bir kayıt tutar. Bu kayıt <strong>takma adlı kişisel veridir</strong>. Kayıt üç şeyden oluşur: hesabınızın (hesapsız kullanımda telefonunuzun) kimliği ile gönderdiğiniz içeriğin özetinden hesaplanan, içeriğinizden ve kimliğinizden geri elde edilemeyen, yalnızca bizim gizli anahtarımızla eşleştirilebilen tek yönlü bir özet (HMAC-SHA256); kaydın durumu; zamanları. Fotoğrafınız, metniniz, tarifiniz ve kimliğinizin kendisi bu kayda yazılmaz. Kayıt her analiz başlarken geçici olarak oluşur; analiz başarısız olursa silinir, başarılı olursa aşağıdaki süreyle tutulur. Kayıt, 10 dakikalık süre dolduktan 1 saat sonra, yani analizden <strong>yaklaşık 1 saat 10 dakika sonra</strong>, sunucuya gelen ilk analiz isteğinde kendiliğinden silinir. Bu özellik geçici olarak kapatılırsa kendiliğinden silme de durur; özellik 1 saatten uzun kapalı kalacaksa kayıtları elle sileriz. Yeniden analizde içerik, ilk analizdeki gibi yeniden Google’a (Gemini API) gönderilir. YouTube video analizlerinde bu ücretsiz yeniden analiz yoktur; kayıt analiz biter bitmez silinir.</p>
 
 <h3>Google Play Integrity</h3>
 <p>Android’de her analiz isteğinden önce uygulama, Google Play hizmetlerinden bir <strong>bütünlük belirteci</strong> ister ve isteğe ekler. Sunucumuz bu belirteci Google’ın Play Integrity hizmetine doğrulatır. Google’dan dönen sonuç; isteğin Google Play’den tanınan Mühür uygulamasından gelip gelmediğini, cihazın temel bütünlük denetimini geçip geçmediğini ve belirtecin bu isteğe ve bu ana ait olup olmadığını gösterir.</p>
 <p>Amaç, sahte veya otomatik isteklerle analiz haklarının ve hizmetin kötüye kullanılmasını önlemektir. Sonucun yalnızca özeti (ör. “geçerli”, “geçersiz”, “alınamadı” ve kısa bir neden kodu) teknik günlüklere yazılır; veritabanına kaydedilmez. Belirteç cihazınızda Google Play hizmetleri tarafından üretilir; Google’ın bu sırada işlediği cihaz bilgileri <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>’na tabidir. Belirteç alınamazsa analiz isteğiniz yine gönderilir; bu durumda isteğe, nedenini gösteren kısa bir hata kodu (ör. “Play Hizmetleri güncel değil”) eklenir. <strong>Ücretsiz analizlerde</strong> doğrulama geçersiz çıkarsa ya da belirteç alınamazsa analiz yapılmayabilir; Mühür Pro analizleri bu doğrulamaya bağlı değildir.</p>
 
-<h2>3. Yüklediğiniz fotoğraf ve metin nasıl işlenir</h2>
+<h2>3. Yüklediğiniz fotoğraf, metin ve bağlantılar nasıl işlenir</h2>
 <hr class="rule">
-<p>Mühür’ün temel işlevi, bir tarif fotoğrafını veya yapıştırdığınız tarif metnini yapılandırılmış adımlara dönüştürmektir. Bu işlem <strong>cihazınızda değil, çevrimiçi olarak</strong> yapılır ve zorunlu olarak verinin cihazınızdan çıkmasını gerektirir.</p>
+<p>Mühür’ün temel işlevi, bir tarif fotoğrafını, yapıştırdığınız tarif metnini ya da paylaştığınız bir gönderi veya videonun tarifini yapılandırılmış adımlara dönüştürmektir. Bu işlem <strong>cihazınızda değil, çevrimiçi olarak</strong> yapılır ve zorunlu olarak verinin cihazınızdan çıkmasını gerektirir.</p>
 
 <h3>İşlem akışı</h3>
 <ol class="flow">
@@ -327,21 +338,43 @@
 </ol>
 
 <div class="note">
-  <p><strong>Yurt dışına veri aktarımı.</strong> Google Gemini API’si Google LLC tarafından işletilir ve istekler <strong>Türkiye ve Avrupa Birliği dışındaki sunuculara aktarılabilir.</strong> Bir tarif fotoğrafı veya metni yüklediğinizde bu aktarım gerçekleşir; aktarım olmadan çözümleme yapılamaz. Bu aktarımı istemiyorsanız fotoğraf veya metin yüklemeyin — kaydedilmiş tariflerinizi görüntüleme ve pişirme modu çevrimdışı çalışmaya devam eder. Tüm yurt dışı aktarımlar <a href="#aktarim">10. bölümde</a> listelenmiştir.</p>
+  <p><strong>Yurt dışına veri aktarımı.</strong> Google Gemini API’si Google LLC tarafından işletilir ve istekler <strong>Türkiye ve Avrupa Birliği dışındaki sunuculara aktarılabilir.</strong> Bir tarif fotoğrafı, metni ya da bağlantısı gönderdiğinizde bu aktarım gerçekleşir; aktarım olmadan çözümleme yapılamaz. Bu aktarımı istemiyorsanız fotoğraf, metin veya bağlantı göndermeyin — kaydedilmiş tariflerinizi görüntüleme ve pişirme modu çevrimdışı çalışmaya devam eder. Tüm yurt dışı aktarımlar <a href="#aktarim">10. bölümde</a> listelenmiştir.</p>
 </div>
 
 <p>Gönderdiğiniz fotoğrafta tarifin yanı sıra istemeden başka şeyler de yer alabilir (mutfağınızın bir köşesi, el yazınız, arka planda görünen kişiler gibi). <strong>Fotoğrafta kişi ya da kişisel bilgi olmamasına dikkat edin;</strong> yalnızca tarifin göründüğü fotoğrafları yüklemenizi öneririz.</p>
+
+<h3>Bağlantıdan tarif</h3>
+<p>Bir bağlantıyla birlikte gönderinin açıklamasını gönderdiğinizde (açıklamayı siz yapıştırmış ya da aşağıda anlatıldığı gibi telefonunuz okumuş olabilir), bağlantı ve açıklama metni sunucumuza iletilir. Sunucumuz bağlantıyı yalnızca geçerli olup olmadığını ve hangi platforma (örneğin Instagram, TikTok, YouTube) ait olduğunu anlamak için okur; bağlantıdaki sayfaya istek göndermez ve bağlantıyı saklamaz. YouTube videoları dışında, bağlantı alanındaki adres Gemini API’ye gönderilmez; Gemini API’ye yalnızca açıklama metni aktarılır. Açıklama metninin içinde bir bağlantı yer alıyorsa, o bağlantı metnin parçası olarak Gemini API’ye ulaşır. Tarif sitesinden okunan tarif, sayfada yapılı hâlde bulunduysa açıklama metniyle birlikte yapılı hâlde de sunucumuza gider. Sayfadaki tarif yapılı ve doğrulama koşullarını sağlıyorsa Gemini’ye bir şey gönderilmez; sağlamıyorsa ya da tarif sayfa metninden okunduysa, tarif metni çıkarılması için Gemini’ye gönderilir. Açıklama yerine ekran görüntüsü eklediğinizde yalnızca görüntüler gönderilir (görüntüde görünen yazılar görüntüyle birlikte işlenir); bağlantı alanındaki adres sunucumuza ve Google’a (Gemini API) gönderilmez. Instagram ya da TikTok açıklamasını ve tarif sitesindeki tarifi okumak, Instagram ile YouTube’da önizleme görselini almak için ise telefonunuz bağlantının ait olduğu hizmete ya da siteye (Instagram, TikTok, YouTube, tarif sitesi) bağlanabilir (aşağıya bakın).</p>
+
+<h3>Instagram, TikTok ve tarif sitelerinden okuma</h3>
+<p>Açıklama alanını boş bırakıp ekran görüntüsü eklemeden bir Instagram ya da TikTok gönderi bağlantısı eklediğinizde, telefonunuz gönderinin herkese açık açıklamasını (Instagram’da, varsa önizleme görselinin adresini de) uygulama içindeki görünmeyen bir tarayıcı bileşeniyle okur. Bu sırada giriş yapılmaz; Instagram, TikTok ya da tarayıcı hesaplarınız ve oturumlarınız kullanılmaz.</p>
+<p>Okuma için telefonunuz gönderi sayfasını doğrudan ilgili platformdan ister (Instagram için Meta, TikTok için TikTok). Bu istekle platforma IP adresiniz, cihaz ve tarayıcı bilgileri ve açtığınız gönderinin adresi iletilir; platform bu bilgileri kendi gizlilik politikasına göre işler. Sayfanın kendi betikleri bu sırada çalışır ve platformun kullandığı başka sunuculara da bağlanabilir. Okuma sırasında sayfadaki görseller ve videolar indirilmez; Instagram’da tarif kapağı için yalnızca gönderinin önizleme görseli ayrıca indirilir (aşağıya bakın).</p>
+<p>Tarif sitesi bağlantısı eklediğinizde telefonunuz sayfadaki tarifi aynı yolla, doğrudan o siteden okur; siteye IP adresiniz, cihaz ve tarayıcı bilgileriniz ve sayfanın adresi ulaşır, sitenin betikleri başka sunuculara bağlanabilir. İstek, telefonunuzdaki tarayıcı bileşeninin olağan istek bilgileriyle gider; tarayıcı kimliği değiştirilmez, giriş yapılmaz ve hesaplarınız kullanılmaz. Okuma yalnızca bağlantının ait olduğu sitenin sayfalarında yapılır; sayfadaki görseller, videolar, sesler ve yazı tipleri indirilmez, üçüncü taraf çerezleri kapalıdır. Sitenin bıraktığı çerez ve benzeri geçici site verileri, aşağıda platformlar için anlatıldığı gibi tutulur ve silinir.</p>
+<p>Platformlar okuma sırasında telefonunuza çerez ve benzeri geçici site verileri bırakabilir. Bu veriler yalnızca Mühür’ün telefonunuzdaki uygulama verisinde tutulur; bize gönderilmez, Google yedeğine ve yeni telefona aktarıma dahil edilmez. Platformların bıraktığı çerez ve benzeri geçici site verileri okuma bitince silinir; nadiren (örneğin okuma sırasında uygulama kapanırsa) bir kısmı ya da tamamı bir sonraki okumaya kadar kalabilir. Telefonunuzdaki tarayıcı bileşeni ayrıca bağlandığı platformun sunucu adını bir sonraki okumaya kadar saklayabilir; bu bilgi çerez ya da kimlik bilgisi değildir ve bize gönderilmez. Bu verilerin tamamı, uygulama verisini temizlediğinizde ya da uygulamayı kaldırdığınızda silinir.</p>
+<p>Okunan açıklama yalnızca açıklama alanına yerleştirilir; siz “Tarifi çıkar”a dokunmadıkça hiçbir yere gönderilmez. Dokunduğunuzda açıklama, kendiniz yapıştırdığınız bir metin gibi sunucumuza ve tarifin çıkarılması için Google’a (Gemini API) gönderilir. Tarif sitesinden okunan tarifte Gemini’ye ne gönderildiği yukarıda “Bağlantıdan tarif” başlığında anlatılmıştır.</p>
+
+<h3>YouTube videosundan tarif</h3>
+<p>YouTube video bağlantısı paylaştığınızda, sunucumuz videonun adresini (yalnızca video kimliğini içeren sade biçimde; paylaşım ve izleme parametreleri atılarak) Google’ın Gemini API’sine iletir. Videonun süresini öğrenmek için de adres aynı biçimde Google’a (Gemini API) gönderilir. Videoyu Google kendi altyapısından okur ve çözümler; sunucumuz videoyu indirmez, YouTube’a istek göndermez ve videoyu saklamaz. Google’ın erişemediği videolar işlenemez. Video adresi ve kimliği bizim yazdığımız teknik günlüklere yazılmaz. Videoyla birlikte gönderilen açıklama metni kullanılmaz.</p>
+
+<h3>Gönderi görselinin kapak olarak indirilmesi</h3>
+<p>Bağlantıdan çıkan tarifin kapağı için telefonunuz gönderinin önizleme görselini doğrudan kaynağından indirir: Instagram’da açıklama okunurken aynı sayfadan alınan görsel adresinden, Instagram’ın (Meta’nın) görsel sunucularından; YouTube’da YouTube’un herkese açık oEmbed adresine yapılan bir istekle öğrenilen küçük resim adresinden, YouTube’un küçük resim sunucusundan. Bu isteklerde oturum anahtarınız, çerez ya da kimlik bilgisi gönderilmez. Görsel sunucumuza gönderilmez; yalnızca telefonunuzda saklanır (bkz. <a href="#cihaz">5. bölüm</a>).</p>
+
+<h3>Kapak kitaplığı</h3>
+<p>Tarifinize kapak görseli eşleştirmek için, analiz sırasında Google’ın (Gemini API) tariften çıkardığı yemeğin genel adı (örneğin “Mercimek Çorbası”; eşleşmezse tarifin başlığı) kullanılır. Bu ad sunucumuzda Mühür’ün hazır yemek görseli kitaplığının listesinde aranır. Ad listede birebir bulunmazsa, aynı analizde Google’ın (Gemini API) kitaplık listesinden önerdiği yemek kullanılabilir; bunun için ek bir gönderim yapılmaz. Eşleşme bulunursa görsel telefonunuza, depolama sağlayıcımızdan (Supabase, Frankfurt) herkese açık bir adresten, oturum anahtarınız gönderilmeden indirilir. Kitaplık görselleri yapay zekâ ile önceden üretilmiştir, sizin içeriğinizden üretilmez ve uygulamada “Yapay zekâ ile üretildi” etiketiyle gösterilir. Sunucumuz bu eşleşme için yalnızca günlük toplam eşleşme sayılarını tutar; yemek adı ve kimlik bu sayaca yazılmaz. Görselin indirilme isteği ise, diğer istekler gibi, altyapı sağlayıcımızın otomatik erişim kaydına IP adresiniz ve görselin adresiyle (adres yemeğin kitaplıktaki adını içerir) düşer (bkz. 4. bölüm).</p>
+<h3>Yapay zekâ ile kapak üretimi</h3>
+<p>Kitaplıkta görseli olmayan bir yemeği kaydettiğinizde, tarifin kendi fotoğrafınız ya da gönderi görseli yoksa, yapay zekâ (Google Gemini) ile bir kapak görseli üretilebilir. Bunun için yalnızca yemeğin adı, görünüşünü anlatan kısa bir tarif ve Mühür kitaplığından örnek görseller gönderilir; tarifinizin metni, fotoğrafınız ve kimliğiniz gönderilmez. Üretilen görsel “Yapay zekâ ile üretildi” etiketiyle gösterilir, sunucumuzda saklanır ve aynı yemeği kaydeden diğer kullanıcılara da kapak olarak verilebilir. Günlük üretim sınırı dolduysa yeniden denemek için gereken kısa bir kod telefonunuzda en fazla 3 gün kalır.</p>
 
 <h2>4. Gönderdiğiniz içerik saklanıyor mu?</h2>
 <hr class="rule">
 <p><strong>Bizim tarafımızda hayır.</strong> Sunucu fonksiyonumuz, aldığı fotoğrafı veya metni:</p>
 <ul>
-  <li>hiçbir veritabanına <strong>kaydetmez</strong> — sunucumuzda tarif veya kullanıcı içeriği tutan bir tablo yoktur (aynı içeriğin 10 dakika içinde yeniden analizi için yalnızca içerikten ve kimlikten hesaplanan takma adlı, tek yönlü, kısa ömürlü bir özet tutulur; bkz. 2. bölüm);</li>
+  <li>hiçbir veritabanına <strong>kaydetmez</strong> — sunucumuzda tarif veya kullanıcı içeriği tutan bir tablo yoktur (aynı içeriğin 10 dakika içinde yeniden analizi için yalnızca içerikten ve kimlikten hesaplanan takma adlı, tek yönlü, kısa ömürlü bir özet tutulur; bkz. 2. bölüm; ayrıca aşağıda anlatılan tekrar sayacı (içerik değil, yalnızca geri çözülemeyen bir kod, gün ve sayı); yapay zekâ ile üretilen kapaklar için yemeğin adı ve üretilen görsel de tutulur, bkz. 6. bölüm);</li>
   <li>hiçbir dosya deposuna <strong>yüklemez</strong>;</li>
   <li>günlük (log) kayıtlarına <strong>yazmaz</strong>.</li>
 </ul>
 <p>İçerik yalnızca isteğin işlendiği süre boyunca bellekte bulunur ve yanıt döndükten sonra kaybolur.</p>
-<p>Teknik günlüğe yalnızca isteğin türü (fotoğraf/metin), sonucu, süresi, yanıt boyutu, kullanılan işlem birimi (token) sayıları, hesap türü (hesapsız / girişli) ve bütünlük doğrulamasının özeti gibi bilgiler yazılır; bir hata oluştuğunda buna yalnızca hatanın türü eklenir. <strong>Gönderdiğiniz fotoğraf veya tarif metni, e-posta adresiniz ve IP adresiniz kendi yazdığımız teknik günlüklere yazılmaz</strong> (altyapı sağlayıcısının otomatik erişim kaydı bunun dışındadır; aşağıya bakın). Bizim yazdığımız teknik günlüklere kimlikleriniz de yazılmaz; tek istisna şudur: başarısız bir analizde düşen analiz hakkınız otomatik olarak geri verilemezse, hakkınızı elle düzeltebilmemiz için o kayda hesap numaranızın (kullanıcı kimliğinizin) yalnızca ilk 8 karakteri eklenir (hesapsız kullanımda hiçbir kimlik eklenmez). Bu parça takma adlı kişisel veridir. Teknik günlükler altyapı sağlayıcımız Supabase tarafından tutulur ve sağlayıcının saklama süresi dolunca otomatik olarak silinir; bu süre en fazla 90 gündür.</p>
+<p>Aynı gönderinin ne sıklıkla yeniden analiz edildiğini ölçmek için sunucumuz yalnızca gönderiden üretilen ve geri çözülemeyen bir kod, günü ve o günkü sayıyı tutar. Bu kayıtta hesabın, cihazın, bağlantının kendisi, açıklama ya da tarif bulunmaz; 60 gün sonra silinir.</p>
+<p>Teknik günlüğe yalnızca isteğin türü (fotoğraf/metin/bağlantı/video), sonucu, süresi, yanıt boyutu, kullanılan işlem birimi (token) sayıları, hesap türü (hesapsız / girişli) ve bütünlük doğrulamasının özeti gibi bilgiler yazılır; bir hata oluştuğunda buna yalnızca hatanın türü eklenir. Bağlantı içeren isteklerde ayrıca bağlantının sınıfı (ait olduğu platformun adı, örneğin “instagram”, ya da “web” / “geçersiz”), açıklama metni eklenip eklenmediği ve istek reddedildiyse nedenini gösteren sabit bir kod yazılır; bağlantının kendisi, alan adı ya da yolu günlüğe yazılmaz. Video isteklerinde ölçülen video süresi, kullanılan hak sayısı ve isteğin Gemini maliyeti; kapak kitaplığında ise kapağın kitaplıktan eşleşip eşleşmediği yazılır (yemek adı yazılmaz). <strong>Gönderdiğiniz fotoğraf veya tarif metni, e-posta adresiniz ve IP adresiniz kendi yazdığımız teknik günlüklere yazılmaz</strong> (altyapı sağlayıcısının otomatik erişim kaydı bunun dışındadır; aşağıya bakın). Bizim yazdığımız teknik günlüklere kimlikleriniz de yazılmaz; tek istisna şudur: başarısız bir analizde düşen analiz hakkınız otomatik olarak geri verilemezse, hakkınızı elle düzeltebilmemiz için o kayda hesap numaranızın (kullanıcı kimliğinizin) yalnızca ilk 8 karakteri eklenir (hesapsız kullanımda hiçbir kimlik eklenmez). Bu parça takma adlı kişisel veridir. Teknik günlükler altyapı sağlayıcımız Supabase tarafından tutulur ve sağlayıcının saklama süresi dolunca otomatik olarak silinir; bu süre en fazla 90 gündür.</p>
 <p>Ayrıca, herhangi bir internet hizmetinde olduğu gibi, altyapı sağlayıcımız (Supabase) sunucularına ulaşan her istek için otomatik bir <strong>erişim kaydı</strong> tutar: <strong>IP adresi</strong>, IP adresinden çıkarılan <strong>yaklaşık konum</strong> (ülke, bölge, şehir, posta kodu) ve internet sağlayıcısı, <strong>uygulama/cihaz bilgisi</strong> (tarayıcı kimliği satırı), bağlantının teknik parmak izi, istenen adres, zaman damgası, istek ve yanıt boyutu, yanıt durumu; giriş yaptıysanız <strong>hesap numaranız ve oturum numaranız</strong>. Giriş, oturum yenileme ve çıkış işlemlerinin kayıtlarında bunlara ek olarak <strong>e-posta adresiniz</strong> ve bazı kayıtlarda <strong>adınız</strong> da bulunur. Bu kayıtlarda gönderdiğiniz fotoğraf veya metin, kurulum kimliğiniz, cihaz kimliğiniz ve bütünlük belirteci bulunmaz; oturum anahtarınızın kendisi yer almaz, yalnızca imzasının ilk birkaç karakteri bulunur. Kayıtlar altyapı düzeyinde oluşur, hizmetin çalışması, hataların incelenmesi ve kötüye kullanımın önlenmesi amacına hizmet eder ve bizim tarafımızdan tarif içeriğiyle ilişkilendirilmez.</p>
 
 <h3>Google tarafında saklama</h3>
@@ -350,7 +383,7 @@
 <h2 id="cihaz">5. Cihazınızda saklanan veriler</h2>
 <hr class="rule">
 <p>Kaydettiğiniz tarifler ve tercihleriniz <strong>telefonunuzun kendi belleğinde</strong> tutulur. Tariflerin bize gönderilen veya bizde yedeklenen bir kopyası yoktur; giriş yapmanız tariflerinizi sunucuya taşımaz.</p>
-<p><strong>Android yedeklemesi:</strong> Telefonunuzda Google yedeklemesi açıksa Android, Mühür’ün cihazdaki verilerini (kayıtlı tarifler, tercihler, kurulum kimliği ve oturum bilgisi) Google hesabınızın yedeğine dahil edebilir ve yeni bir telefona geri yükleyebilir. Bu yedek Android ve Google tarafından tutulur; bizim erişimimiz yoktur. Yedekten geri yükleme yapılmadıysa uygulama farklı bir cihazda tarifler olmadan başlar. Yedeklemeyi telefonunuzun ayarlarındaki yedekleme bölümünden yönetebilirsiniz.</p>
+<p><strong>Android yedeklemesi:</strong> Telefonunuzda Google yedeklemesi açıksa Android, Mühür’ün cihazdaki verilerini (kayıtlı tarifler ve kaynak bilgileri, tercihler, pişirme oturumu ve alışveriş listesi, kurulum kimliği, oturum bilgisi, kapak kitaplığından indirilen görseller ve yapay zekâ ile üretilen kapaklar) Google hesabınızın yedeğine dahil edebilir ve yeni bir telefona geri yükleyebilir. Kapak olarak saklanan fotoğraflar (kendi fotoğrafınız ve gönderi görselleri), bekleyen kapak istekleri ile açıklama okumasında kalan çerezler ve site verileri yedeğe ve cihazdan cihaza aktarıma dahil edilmez. Bu yedek Android ve Google tarafından tutulur; bizim erişimimiz yoktur. Yedekten geri yükleme yapılmadıysa uygulama farklı bir cihazda tarifler olmadan başlar. Yedeklemeyi telefonunuzun ayarlarındaki yedekleme bölümünden yönetebilirsiniz.</p>
 
 <div class="table-scroll">
 <table>
@@ -360,8 +393,33 @@
   <tbody>
     <tr>
       <td>Kayıtlı tarifler</td>
-      <td>Tarif başlığı, malzemeler, adımlar, notunuz, kaydetme tarihi, favori durumu, tarifin fotoğraftan mı metinden mi geldiği</td>
-      <td>Cihaz belleği</td>
+      <td>Tarif başlığı, malzemeler, adımlar, notunuz, kaydetme tarihi, favori durumu, tarifin fotoğraftan mı metinden mi geldiği. Bağlantıdan oluşturulan tarifte ayrıca kaynak bağlantısı (YouTube’da paylaştığınız video adresi dahil), platformun adı ve tarifin açıklamadan mı, ekran görüntüsünden mi, videodan mı çıkarıldığı</td>
+      <td>Cihaz belleği. Sunucularımıza kaydedilmez; tarif silinince bu bilgiler de silinir</td>
+    </tr>
+    <tr>
+      <td>Tarif kapağı (kendi fotoğrafınız)</td>
+      <td>Yemek fotoğrafından çıkarıp kaydettiğiniz tarifte, analiz için küçültülmüş fotoğrafın kopyası</td>
+      <td>Cihaz belleği. Android yedeğine ve cihaz aktarımına dahil edilmez. Tarif silinince silinir; tarifi kaydetmezseniz geçici kopya silinir</td>
+    </tr>
+    <tr>
+      <td>Tarif kapağı (gönderi görseli)</td>
+      <td>Instagram gönderisinin ya da YouTube videosunun önizleme görseli</td>
+      <td>Cihaz belleği. Android yedeğine ve cihaz aktarımına dahil edilmez. Tarif silinince silinir; tarifi kaydetmezseniz geçici kopya silinir</td>
+    </tr>
+    <tr>
+      <td>Tarif kapağı (kitaplık görseli ya da yapay zekâ ile üretilen kapak)</td>
+      <td>Mühür’ün yapay zekâ ile önceden üretilmiş hazır yemek görseli ya da aynı yemek için yapay zekâ ile üretilmiş ortak kapak; aynı görsel birden çok tarifte kullanılabilir</td>
+      <td>Cihaz belleği. Tarif silinince ayrıca silinmez; uygulama verisini temizleyince silinir</td>
+    </tr>
+    <tr>
+      <td>Bekleyen kapak isteği</td>
+      <td>Günlük üretim sınırı dolduğunda kapağı yeniden denemek için gereken kısa kod; yemeğin adı ve görünüşünü anlatan kısa tarif bu kodun içindedir</td>
+      <td>Cihaz belleği. Android yedeğine ve cihaz aktarımına dahil edilmez. En fazla 3 gün kalır; kapak gelince ya da çıkış yaptığınızda silinir</td>
+    </tr>
+    <tr>
+      <td>Pişirme oturumu ve alışveriş listesi</td>
+      <td>Pişirme ekranında açık tarif, bulunduğunuz adım ve sayaçlar (sayaç bildirimine dokununca kaldığınız yere dönmek için); alışveriş listenize eklediğiniz malzemeler</td>
+      <td>Cihaz belleği. Pişirme oturumu, pişirme ekranından × ya da “Bitir” ile çıktığınızda ya da hiç sayaç kalmadığında silinir; aksi hâlde 12 saatten eskisi kullanılmaz ve okunduğunda silinir</td>
     </tr>
     <tr>
       <td>Ayarlar</td>
@@ -387,11 +445,12 @@
 </table>
 </div>
 
-<p><strong>Not:</strong> Yüklediğiniz fotoğrafın kendisi uygulama tarafından cihazda da saklanmaz — yalnızca çözümlemeden çıkan metin tarif olarak kaydedilir. Cihaz kimliği (Android ID) Android tarafından sağlanır; Mühür onu cihazda ayrıca saklamaz.</p>
+<p><strong>Not:</strong> Yemek fotoğrafından tarif çıkarıp kaydettiğinizde, analiz için küçültülmüş fotoğrafın bir kopyası tarifin kapağı olarak telefonunuzda saklanır. Yazılı tarif fotoğrafları ve ekran görüntüleri kapak olarak saklanmaz; bunlardan yalnızca çözümlemeden çıkan metin tarif olarak kaydedilir (fotoğrafın küçültülmesi sırasında oluşan ara dosyalar uygulamanın önbelleğinde kalabilir; Android önbelleği gerektiğinde kendisi temizler). Cihaz kimliği (Android ID) Android tarafından sağlanır; Mühür onu cihazda ayrıca saklamaz.</p>
+<p><strong>Hazır tarifler:</strong> Uygulamayla birlikte gelen hazır tarifler ve görselleri uygulamanın içindedir; internetsiz açılır, analiz hakkı kullanmaz ve sunucuya istek göndermez.</p>
 
 <h3>Cihazdaki verileri nasıl silersiniz</h3>
 <ul>
-  <li><strong>Tek tarifi silmek için:</strong> Tariflerim veya Favoriler ekranında ilgili tarifin silme seçeneğini kullanın. Silinen tarif cihazdan kalıcı olarak kaldırılır.</li>
+  <li><strong>Tek tarifi silmek için:</strong> Tariflerim ya da Ana Sayfa ekranında ilgili tarifin silme seçeneğini kullanın. Silinen tarif, kaynak bilgileri ve yalnızca o tarifin kullandığı kapak fotoğrafıyla birlikte cihazdan kalıcı olarak kaldırılır.</li>
   <li><strong>Hepsini birden silmek için:</strong> Telefonunuzun Ayarlar → Uygulamalar → Mühür → Depolama bölümünden verileri temizleyin veya uygulamayı kaldırın. Bu işlem cihazdaki tüm Mühür verilerini siler ve oturumunuzu kapatır; <strong>sunucudaki hesabınızı silmez</strong> (hesap silme: <a href="#silme">8. bölüm</a>).</li>
 </ul>
 
@@ -444,6 +503,41 @@
       <td>Günlük kullanım sınırı sayaçları</td>
       <td>Kurulum kimliğinin, girişliyseniz hesap kimliğinizin ve IP adresinin o güne özel özeti, istek sayısı</td>
       <td>En geç 2 gün</td>
+    </tr>
+    <tr>
+      <td>Günlük video sayaçları</td>
+      <td>Hesap kimliğinizin gizli bir değerle tuzlanmış SHA-256 özeti, gün; o günkü başarısız video denemesi ve süre sorgusu sayısı. Ayrıca kimlik içermeyen, tüm hesapların o günkü toplam süre sorgusu sayısı</td>
+      <td>Bugün ve dün; daha eski satırlar her gün gece yarısından sonra kendiliğinden silinir (bkz. 2. bölüm). Hesabınızı sildiğinizde ayrıca silinmez, aynı yolla silinir</td>
+    </tr>
+    <tr>
+      <td>Aylık video sayaçları</td>
+      <td>Google kullanıcı kimliğinizin gizli anahtarlı özeti (HMAC-SHA256), ay; Pro’da bu ayki video analizi sayısı, başarısız video denemesi sayısı ve başarısız denemelerin maliyeti</td>
+      <td>İçinde bulunulan ve bir önceki ay; daha eski satırlar her gün gece yarısından sonra kendiliğinden silinir (bkz. 2. bölüm). <strong>Hesabınızı sildiğinizde ayrıca silinmez</strong> (bkz. 8. bölüm)</td>
+    </tr>
+    <tr>
+      <td>Günlük ücretsiz video payı</td>
+      <td>Gün, ücretsiz video analizlerine harcanan ve ayrılmış tutar; kimlik içermez</td>
+      <td>Yaklaşık 30 gün; daha eski satırlar her gün gece yarısından sonra kendiliğinden silinir</td>
+    </tr>
+    <tr>
+      <td>Kapak kitaplığı sayacı</td>
+      <td>Gün, kapağın kitaplıktan eşleştiği ve eşleşmediği tarif sayıları; yemek adı ve kimlik içermez</td>
+      <td>13 ay</td>
+    </tr>
+    <tr>
+      <td>Kişi başı kapak sayacı</td>
+      <td>Hesap kimliğinizden üretilen ve geri çözülemeyen bir kod, gün ve o günkü kapak üretim isteği sayısı</td>
+      <td>30 gün sonra kendiliğinden silinir; hesabınızı sildiğinizde de en geç 30 gün içinde silinir.</td>
+    </tr>
+    <tr>
+      <td>Üretilen kapaklar</td>
+      <td>Yemeğin adı ve üretilen görsel. Üretim sürerken, isteği yapan hesabın gizli bir değerle hesaplanan takma adlı özeti de tutulur; üretim bitince, yarıda kalırsa en geç ertesi gece silinir.</td>
+      <td>Süresiz; aynı yemeği kaydeden kullanıcılara ortak kapak olarak verilir</td>
+    </tr>
+    <tr>
+      <td>Tekrar sayacı</td>
+      <td>Gönderiden üretilen ve geri çözülemeyen bir kod, gün ve o günkü sayı; hesap, cihaz, bağlantının kendisi, açıklama ve tarif içermez (bkz. 4. bölüm)</td>
+      <td>60 gün; daha eski satırlar her gün gece yarısından sonra kendiliğinden silinir</td>
     </tr>
     <tr>
       <td>Kısa süreli yeniden analiz kaydı</td>
@@ -503,6 +597,8 @@
 <ul>
   <li><strong>Google kullanıcı kimliğinizin özeti</strong> ve kullandığınız ücretsiz analiz sayısı, <strong>yalnızca ücretsiz hakların yeniden kazanılmasını önlemek için</strong> silmeden itibaren <strong>2 yıl</strong> tutulur; bu sürede aynı Google hesabıyla yeniden kaydolursanız ücretsiz haklarınız yenilenmez. Özet geri döndürülemez; bu kayıtta adınız, e-posta adresiniz veya tarifleriniz tutulmaz.</li>
   <li>Mühür Pro’yken o ay yaptığınız analiz sayısı aynı özetle ayın sonuna kadar tutulur; böylece aynı ay içinde o ayın Pro hakkı yenilenmez.</li>
+  <li>YouTube videosundan tarif çıkardıysanız, aylık video sayılarınız (Google kullanıcı kimliğinizin özetiyle) hesap silinince ayrıca silinmez; içinde bulunulan ve bir önceki ay tutulur, daha eski satırlar her gün gece yarısından sonra kendiliğinden silinir (bkz. 2. bölüm). Böylece aynı ay içinde hesap silinip yeniden açılarak video sınırı aşılamaz. Günlük video sayaçlarınızda da bugünün ve dünün satırları tutulur; daha eskisi aynı biçimde her gün gece yarısından sonra kendiliğinden silinir. Bu kayıtlarda adınız, e-posta adresiniz ya da video adresi bulunmaz.</li>
+  <li>Kapak üretimi için tutulan günlük sayaç hesabınıza değil, geri çözülemeyen bir koda bağlıdır; hesabınızı sildiğinizde en geç 30 gün içinde kendiliğinden silinir.</li>
   <li>Bu telefonda yapılan ücretsiz analiz kaydı (cihaz kimliği özeti; eski sürümlerde kurulum kimliği özeti) hesapla bağı kaldırılmış olarak 6. bölümdeki süreye tabidir.</li>
   <li>Son 10 dakika içinde analiz yaptıysanız <strong>kısa süreli yeniden analiz kaydı</strong> (takma adlı özet) hesap silinirken ayrıca silinemez; analizden yaklaşık 1 saat 10 dakika sonra sunucuya gelen ilk analiz isteğinde kendiliğinden silinir (6. bölüm).</li>
   <li>Hesabınız silindikten sonra da altyapı erişim kayıtlarında hesap numaranız (giriş işlemlerinin kayıtlarında e-posta adresiniz ve adınız da), kaydın sağlayıcıdaki saklama süresi dolana kadar (en fazla 90 gün) kalır ve bu süre sonunda otomatik olarak silinir (6. bölüm).</li>
@@ -514,10 +610,11 @@
 <hr class="rule">
 <p>Verilerinizi üçüncü taraflarla paylaşmıyoruz. Hizmetin çalışması için gerekli olan aşağıdaki <strong>hizmet sağlayıcılar</strong> verilerinizi yalnızca bizim adımıza ve talimatımız doğrultusunda işler:</p>
 <ul>
-  <li><strong>Google</strong> — Gemini API (yüklediğiniz tarif fotoğrafı veya metni, çözümlenmesi için), Google ile giriş (kimlik doğrulama), Google Play Faturalandırma (abonelik) ve Google Play Integrity (bütünlük doğrulaması).</li>
-  <li><strong>Supabase</strong> — sunucu fonksiyonlarımızı, kimlik doğrulama altyapısını ve 6. bölümdeki kayıtları barındırır (Frankfurt, AB).</li>
+  <li><strong>Google</strong> — Gemini API (yüklediğiniz tarif fotoğrafı veya metni ve paylaştığınız YouTube video adresi, çözümlenmesi ve videonun süresinin ölçülmesi için), Google ile giriş (kimlik doğrulama), Google Play Faturalandırma (abonelik) ve Google Play Integrity (bütünlük doğrulaması).</li>
+  <li><strong>Supabase</strong> — sunucu fonksiyonlarımızı, kimlik doğrulama altyapısını, 6. bölümdeki kayıtları ve kapak kitaplığının görsellerini barındırır (Frankfurt, AB).</li>
   <li><strong>RevenueCat</strong> — abonelik durumunun yönetimi ve doğrulaması.</li>
 </ul>
+<p>Instagram (Meta), TikTok, YouTube ve okuduğunuz tarif siteleri bizim hizmet sağlayıcımız değildir. Gönderi açıklaması, tarif sitesindeki tarif ve önizleme görseli için telefonunuz, sizin bağlantı paylaşmanızla, doğrudan bu hizmetlere bağlanır (bkz. 3. bölüm); bu istekler o hizmetlerin kendi gizlilik politikalarına tabidir.</p>
 
 <div class="note note--warn">
   <span class="note-label">Önemli uyarı</span>
@@ -554,6 +651,7 @@
 </table>
 </div>
 <p>Hizmetin sunulabilmesi için verileriniz Türkiye dışındaki sunucularda işlenir: Supabase (Almanya; alt işleyenleri arasında ABD’deki şirketler bulunur), Google (Gemini API, Google ile giriş, Google Play ve Play Integrity; ABD ve diğer ülkeler) ve RevenueCat (ABD). Bu aktarımlar, sağlayıcıların veri işleme sözleşmeleri çerçevesinde yapılır.</p>
+<p>Instagram, TikTok, YouTube ve okuduğunuz tarif sitelerine telefonunuzdan doğrudan giden istekler için 3. ve 9. bölüme bakın; bu hizmetlerin sunucuları da yurt dışında olabilir.</p>
 
 <h2>11. İzinler ve neden isteniyor</h2>
 <hr class="rule">
@@ -571,8 +669,8 @@
     </tr>
     <tr>
       <td><strong>Fotoğraflar / Galeri</strong></td>
-      <td>Yalnızca “Galeriden seç” seçeneğine dokunduğunuzda</td>
-      <td>Seçtiğiniz tek bir fotoğrafı okumak için. Android 13 ve üzerinde izin istenmez, sistemin fotoğraf seçicisi kullanılır. Galeriniz taranmaz, diğer fotoğraflarınıza erişilmez.</td>
+      <td>Yalnızca “Galeriden seç” ya da ekran görüntüsü ekleme seçeneğine dokunduğunuzda</td>
+      <td>Seçtiğiniz fotoğrafı ya da ekran görüntülerini (en çok altı) okumak için. Android 13 ve üzerinde izin istenmez, sistemin fotoğraf seçicisi kullanılır. Galeriniz taranmaz, diğer fotoğraflarınıza erişilmez.</td>
     </tr>
     <tr>
       <td><strong>Depolama (okuma / yazma)</strong> — yalnızca Android 12 ve altı</td>
@@ -595,6 +693,21 @@
       <td>Pişirme zamanlayıcısı bittiğinde ve bazı dokunuşlarda kısa titreşimli geri bildirim için.</td>
     </tr>
     <tr>
+      <td><strong>Bildirim gönderme</strong></td>
+      <td>Pişirme ekranında ilk sayacı kurduğunuzda sorulur (Android 13 ve üzeri)</td>
+      <td>Pişirme sayacının süresi dolduğunda haber vermek için. Yalnızca sayaç bildirimi gönderilir; reklam ya da tanıtım bildirimi gönderilmez. İzni vermezseniz uygulama çalışır, ancak uygulamadan çıktığınızda sayaç sesi gelmez.</td>
+    </tr>
+    <tr>
+      <td><strong>Alarmlar ve hatırlatıcılar</strong> (kesin zamanlı alarm)</td>
+      <td>Gerekirse pişirme ekranında, sizi sistem ayarına yönlendirerek istenir</td>
+      <td>Sayacın tam zamanında çalması için. İzin kapalıyken sayaç gecikebilir.</td>
+    </tr>
+    <tr>
+      <td><strong>Yeniden başlatmadan sonra çalışma</strong></td>
+      <td>Kurulumda verilir (sorulmaz)</td>
+      <td>Telefon yeniden başlatıldığında kurulu sayaç bildirimlerinin kaybolmaması için.</td>
+    </tr>
+    <tr>
       <td><strong>Ses ayarları</strong> ve <strong>uyanık tutma</strong></td>
       <td>Kurulumda verilir (sorulmaz)</td>
       <td>Uygulamanın ses altyapısının, zamanlayıcı bitiş sesini çalarken kullandığı izinlerdir. Ekranın pişirirken açık kalması bu izinle değil, uygulama penceresinin ayarıyla sağlanır. Mikrofon izni istenmez.</td>
@@ -610,9 +723,14 @@
 
 <p>Kamera ve (Android 12 ve altında) depolama izinleri yalnızca ilgili seçeneğe dokunduğunuzda sorulur. Bu izinleri reddederseniz uygulama çökmez; yalnızca ilgili işlev kullanılamaz ve size açıklayıcı bir mesaj gösterilir. İzinleri istediğiniz zaman telefonunuzun ayarlarından geri alabilirsiniz. Uygulama ekran üstü çizim, biyometrik doğrulama, konum, mikrofon, kişiler veya reklam kimliği izni istemez.</p>
 
+<h3>Pano, paylaşım ve orijinal kaynak</h3>
+<p><strong>Pano.</strong> “Yapıştır” düğmesine bastığınızda panonuzdaki metin okunur ve içindeki bağlantı alana yerleştirilir. Pano başka hiçbir zaman okunmaz. Alana yerleşen bağlantı sunucumuza ancak siz “Tarifi çıkar”a bastığınızda gider; ekran görüntüsü eklediğinizde hiç gitmez. Instagram ve TikTok gönderi bağlantılarında telefonunuz, bağlantı alana yerleşince gönderinin açıklamasını ilgili platformdan, tarif sitesi bağlantılarında sayfadaki tarifi o siteden okur (bkz. 3. bölüm).</p>
+<p><strong>Başka uygulamalardan paylaşım.</strong> Bir uygulamadan Mühür’e metin paylaştığınızda, metin yalnızca içindeki bağlantıyı bulmak için kullanılır. Metinde bağlantı yoksa paylaşılan metin kullanılmaz ve saklanmaz.</p>
+<p><strong>Orijinal kaynağı açma.</strong> “Orijinal gönderiyi aç”, “Orijinal videoyu aç” ve “Orijinal sayfayı aç” bağlantıyı tarayıcınızda ya da ilgili uygulamada açar; o andan sonra o hizmetin kendi koşulları ve gizlilik politikası geçerlidir.</p>
+
 <h2>12. Analitik, reklam ve izleme</h2>
 <hr class="rule">
-<p>Mühür’de <strong>analitik aracı, çökme raporlama aracı, reklam ağı veya kullanıcı izleme teknolojisi bulunmamaktadır.</strong> Hangi ekranları açtığınız, uygulamayı ne sıklıkla kullandığınız veya nasıl gezindiğiniz bize iletilmez; bu verileri toplayan bir bileşen uygulamada yoktur.</p>
+<p>Mühür’de <strong>analitik aracı, çökme raporlama aracı, reklam ağı veya kullanıcı izleme teknolojisi bulunmamaktadır.</strong> Hangi ekranları açtığınız, uygulamayı ne sıklıkla kullandığınız veya nasıl gezindiğiniz bize iletilmez; bu verileri toplayan bir bileşen uygulamada yoktur. Instagram ya da TikTok gönderisinin açıklaması ya da tarif sitesindeki tarif okunurken açılan sayfada platformun (Meta ya da TikTok) ya da sitenin kendi betikleri ve çerezleri çalışabilir (bkz. 3. bölüm); bunlardan bize veri gelmez.</p>
 <p>Kişiselleştirilmiş reklam amacıyla hiçbir veri toplamıyor, kullanmıyor veya satmıyoruz. <strong>Verilerinizi hiçbir koşulda satmıyoruz.</strong></p>
 
 <h2>13. Yaş sınırı</h2>
@@ -661,7 +779,7 @@
 
 <footer>
   <p>Mühür — Gizlilik Politikası</p>
-  <p>Son güncelleme: 6 Kasım 2026</p>
+  <p>Son güncelleme: 8 Aralık 2026</p>
   <p><a href="aydinlatma.html">Aydınlatma metni</a> · <a href="kosullar.html">Kullanım Koşulları</a> · <a href="hesap-silme.html">Hesap silme</a></p>
 </footer>
 
