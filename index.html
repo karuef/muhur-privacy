@@ -255,7 +255,8 @@
 <header>
   <p class="eyebrow">Mühür</p>
   <h1>Gizlilik Politikası</h1>
-  <p class="updated">Son güncelleme: 10 Aralık 2026</p>
+  <p class="updated">Son güncelleme: 12 Aralık 2026</p>
+  <p class="updated">Yürürlük tarihi: 12 Aralık 2026</p>
 </header>
 
 <div class="card card--summary">
@@ -304,7 +305,7 @@
 <h3>YouTube videosundan tarif</h3>
 <ul>
   <li>Video analizi yalnızca Google ile giriş yaptıktan sonra yapılır.</li>
-  <li>Önce videonun süresine bakılır ve kaç hak kullanılacağı gösterilir: 3 dakikaya kadar 1 hak, 3 ile 15 dakika arası 3 hak. 15 dakikadan uzun video işlenmez.</li>
+  <li>Önce videonun süresine bakılır ve kaç hak kullanılacağı gösterilir: 3 dakikaya kadar (dahil) 1 hak; 3 dakikadan uzun ve 15 dakikaya kadar 3 hak; 15 dakikayı aşan videolar desteklenmez.</li>
   <li>Süreye bakmak hak düşürmez, ancak hesap başına günde en fazla 30 kez yapılabilir.</li>
   <li>Başarısız video denemesi günde 3, ayda 10 ile sınırlıdır. Başarısız analizde düşen hak geri verilir.</li>
   <li>Başarılı bir video analizini tekrarlamak yeniden hak kullanır; aşağıda anlatılan 10 dakikalık ücretsiz yeniden analiz videolarda yoktur.</li>
@@ -360,7 +361,7 @@
 <p>Bağlantıdan çıkan tarifin kapağı için telefonunuz gönderinin önizleme görselini doğrudan kaynağından indirir: Instagram’da açıklama okunurken aynı sayfadan alınan görsel adresinden, Instagram’ın (Meta’nın) görsel sunucularından; YouTube’da YouTube’un herkese açık oEmbed adresine yapılan bir istekle öğrenilen küçük resim adresinden, YouTube’un küçük resim sunucusundan. Bu isteklerde oturum anahtarınız, çerez ya da kimlik bilgisi gönderilmez. Görsel sunucumuza gönderilmez; yalnızca telefonunuzda saklanır (bkz. <a href="#cihaz">5. bölüm</a>).</p>
 
 <h3>Kapak kitaplığı</h3>
-<p>Tarifinize kapak görseli eşleştirmek için, analiz sırasında Google’ın (Gemini API) tariften çıkardığı yemeğin genel adı (örneğin “Mercimek Çorbası”; eşleşmezse tarifin başlığı) kullanılır. Bu ad sunucumuzda Mühür’ün hazır yemek görseli kitaplığının listesinde aranır. Ad listede birebir bulunmazsa, aynı analizde Google’ın (Gemini API) kitaplık listesinden önerdiği yemek kullanılabilir; bunun için ek bir gönderim yapılmaz. Kapağı olmayan tariflerinizde (örneğin 1.4.0’dan önce kaydettikleriniz) kapak eşleştirmesi uygulama açılışında telefonunuzda, tarifin başlığıyla yapılır; sunucuya ad gönderilmez. Eşleşme bulunursa görsel telefonunuza, depolama sağlayıcımızdan (Supabase, Frankfurt) herkese açık bir adresten, oturum anahtarınız gönderilmeden indirilir. Kitaplık görselleri yapay zekâ ile önceden üretilmiştir, sizin içeriğinizden üretilmez ve uygulamada “Yapay zekâ ile üretildi” etiketiyle gösterilir. Sunucumuz bu eşleşme için yalnızca günlük toplam eşleşme sayılarını tutar; yemek adı ve kimlik bu sayaca yazılmaz. Görselin indirilme isteği ise, diğer istekler gibi, altyapı sağlayıcımızın otomatik erişim kaydına IP adresiniz ve görselin adresiyle (adres yemeğin kitaplıktaki adını içerir) düşer (bkz. 4. bölüm).</p>
+<p>Tarifinize kapak görseli eşleştirmek için, analiz sırasında Google’ın (Gemini API) tariften çıkardığı yemeğin genel adı (örneğin “Mercimek Çorbası”; eşleşmezse tarifin başlığı) kullanılır. Bu ad sunucumuzda Mühür’ün hazır yemek görseli kitaplığının listesinde aranır. Ad listede birebir bulunmazsa, aynı analizde Google’ın (Gemini API) kitaplık listesinden önerdiği yemek kullanılabilir; bunun için ek bir gönderim yapılmaz. Kapağı olmayan tariflerinizde (örneğin 1.4.0’dan önce kaydettikleriniz) kapak eşleştirmesi uygulama açılışında ve tarif kaydedildikten sonra telefonunuzda, tarifin başlığıyla yapılır; sunucuya ad gönderilmez. Eşleşme bulunursa görsel telefonunuza, depolama sağlayıcımızdan (Supabase, Frankfurt) herkese açık bir adresten, oturum anahtarınız gönderilmeden indirilir. Kitaplık görselleri yapay zekâ ile önceden üretilmiştir, sizin içeriğinizden üretilmez ve uygulamada “Yapay zekâ ile üretildi” etiketiyle gösterilir. Sunucumuz bu eşleşme için yalnızca günlük toplam eşleşme sayılarını tutar; yemek adı ve kimlik bu sayaca yazılmaz. Görselin indirilme isteği ise, diğer istekler gibi, altyapı sağlayıcımızın otomatik erişim kaydına IP adresiniz ve görselin adresiyle (adres yemeğin kitaplıktaki adını içerir) düşer (bkz. 4. bölüm).</p>
 <h3>Yapay zekâ ile kapak üretimi</h3>
 <p>Kitaplıkta görseli olmayan bir yemeği kaydettiğinizde, tarifin kendi fotoğrafınız ya da gönderi görseli yoksa, yapay zekâ (Google Gemini) ile bir kapak görseli üretilebilir. Bunun için yalnızca yemeğin adı, görünüşünü anlatan kısa bir tarif ve Mühür kitaplığından örnek görseller gönderilir; tarifinizin metni, fotoğrafınız ve kimliğiniz gönderilmez. Üretilen görsel “Yapay zekâ ile üretildi” etiketiyle gösterilir, sunucumuzda saklanır ve aynı yemeği kaydeden diğer kullanıcılara da kapak olarak verilebilir. Günlük üretim sınırı dolduysa yeniden denemek için gereken kısa bir kod telefonunuzda en fazla 3 gün kalır.</p>
 
@@ -422,7 +423,7 @@
       <td>Cihaz belleği. Pişirme oturumu, pişirme ekranından × ya da “Bitir” ile çıktığınızda ya da hiç sayaç kalmadığında silinir; aksi hâlde 12 saatten eskisi kullanılmaz ve okunduğunda silinir</td>
     </tr>
     <tr>
-      <td>Ayarlar</td>
+      <td>Tercihler</td>
       <td>Sesli okuma açık/kapalı tercihi ve benzeri uygulama tercihleri</td>
       <td>Cihaz belleği</td>
     </tr>
@@ -590,7 +591,7 @@
 <hr class="rule">
 <p>Hesabınızı iki yoldan silebilirsiniz:</p>
 <ul>
-  <li><strong>Uygulamada:</strong> Ayarlar → Hesap → <strong>Hesabı sil</strong>.</li>
+  <li><strong>Uygulamada:</strong> Profil → Hesap → <strong>Hesabı Sil</strong>.</li>
   <li><strong>Uygulamaya erişemiyorsanız:</strong> <a href="hesap-silme.html">hesap silme sayfasındaki</a> adımlarla, Google hesabınızın e-posta adresinden bize yazarak.</li>
 </ul>
 <p>Hesabınız silindiğinde hesap kaydınızdaki bilgiler (e-posta, ad, Google kullanıcı kimliği), oturum kayıtlarınız, kullanım ve Pro durumu kayıtlarınız sunucumuzdan, abonelik müşteri kaydınız da RevenueCat’ten silinir. Şunlar ayrıca bilinmelidir:</p>
@@ -779,7 +780,8 @@
 
 <footer>
   <p>Mühür — Gizlilik Politikası</p>
-  <p>Son güncelleme: 10 Aralık 2026</p>
+  <p>Son güncelleme: 12 Aralık 2026</p>
+  <p>Yürürlük tarihi: 12 Aralık 2026</p>
   <p><a href="aydinlatma.html">Aydınlatma metni</a> · <a href="kosullar.html">Kullanım Koşulları</a> · <a href="hesap-silme.html">Hesap silme</a></p>
 </footer>
 
